@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#201b16">
+  <meta name="description" content="A quick-draw typing duel set on the frontier.">
+  <title>Word & Iron · Camelot Studios</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <button class="brand" id="homeBtn" aria-label="Return to main menu"><span class="brand-mark">W<span>&</span>I</span><span>WORD <i>&</i> IRON<small>CAMELOT STUDIOS</small></span></button>
+      <div class="top-actions"><button class="quiet-btn" id="musicBtn" aria-label="Open jukebox" aria-haspopup="dialog"><span id="musicIcon">♪</span> <span class="music-label">Jukebox</span></button><button class="quiet-btn" id="soundBtn" aria-label="Toggle sound effects" title="Toggle sound effects">FX on</button><button class="coin-pill" id="shopBtn" title="Open the gunsmith"><span class="coin-symbol">✦</span><span id="coins">0</span><span class="shop-label">Gunsmith</span></button></div>
+    </header>
+    <main id="app">
+      <section id="menu" class="screen active">
+        <div class="menu-hero">
+          <canvas id="menuScene" aria-hidden="true"></canvas>
+          <div class="hero-gradient"></div>
+          <div class="hero-content">
+            <div class="eyebrow"><span></span> A WESTERN TYPING DUEL <span></span></div>
+            <h1>WORD <em>&</em><br>IRON</h1>
+            <p class="hero-tag">Fast fingers. Steady nerves.</p>
+            <p class="hero-copy">Pick a rival. Wait for the bell. Type the line to draw.</p>
+            <div class="hero-buttons">
+              <button class="primary-btn" id="practiceBtn">Enter the range <span>→</span></button>
+              <button class="secondary-btn" id="multiplayerBtn">Multiplayer standoff <span>→</span></button>
+            </div>
+          </div>
+
+        </div>
+        <div class="menu-bottom">
+          <button class="mode-card" id="statsBtn"><span class="card-icon">⌁</span><span><strong>Your record</strong><small>Track your speed, accuracy and victories.</small></span><span class="arrow">↗</span></button>
+          <button class="mode-card" id="howBtn"><span class="card-icon">⌖</span><span><strong>How to play</strong><small>Learn the rules of a frontier duel.</small></span><span class="arrow">↗</span></button>
+          <button class="mode-card" id="shopBtn2"><span class="card-icon">✦</span><span><strong>Gunsmith</strong><small>Compare shot odds, typing assists and grips.</small></span><span class="arrow">↗</span></button>
+        </div>
+      </section>
+      <section id="setup" class="screen">
+        <div class="panel setup-panel">
+          <div class="section-label">MULTIPLAYER</div><h2>Gather your posse.</h2><p>Host a private room for 2–6 players, or join your friends with a room code.</p>
+          <label for="playerName">Your frontier name</label><input id="playerName" maxlength="22" autocomplete="nickname" placeholder="Drifter">
+          <button class="primary-btn full" id="createRoom">Create room <span>→</span></button>
+          <div class="divider"><span>or join a room</span></div>
+          <div class="join-row"><input id="roomCode" maxlength="5" placeholder="ROOM CODE" autocomplete="off" autocapitalize="characters"><button class="secondary-btn" id="joinRoom">Join</button></div>
+          <div class="inline-error" id="setupError" role="alert"></div><button class="text-btn back-menu">← Main menu</button>
+        </div>
+      </section>
+      <section id="lobby" class="screen">
+        <div class="panel lobby-panel">
+          <div class="section-label">PRIVATE STANDOFF</div><h2 id="lobbyTitle">Gather your posse.</h2>
+          <div class="room-code-wrap"><div><small>ROOM CODE</small><strong id="lobbyCode">-----</strong></div><button class="secondary-btn" id="copyCode">Copy code</button></div>
+          <div class="lobby-header"><span>GUNSLINGERS</span><span id="lobbyCount">1 / 6</span></div><div id="lobbyPlayers" class="lobby-players"></div>
+          <p id="lobbyHint" class="subtle">Share the code with your friends. The host starts the match.</p>
+          <div class="rule-select"><label for="roundRule">Win condition</label>
+            <select id="roundRule"><option value="first">First hit wins</option><option value="survivor">Last standing</option></select>
+          </div>
+          <p id="ruleText" class="subtle"></p>
+          <button class="primary-btn full" id="startMatch">Start standoff <span>→</span></button>
+          <button class="text-btn" id="leaveLobby">← Leave room</button>
+          <div id="lobbyError" class="inline-error"></div>
+        </div>
+      </section>
+      <section id="rangeSetup" class="screen">
+        <div class="panel setup-panel range-panel">
+          <div class="section-label">SOLO PRACTICE</div><h2>The range.</h2><p>Practice on six-health rivals or classic steel plates. A click picks your mark and starts the countdown.</p>
+          <div class="difficulty-options">
+            <button class="difficulty selected" data-difficulty="easy"><strong>Warm-up</strong><small>Short phrases · 30s</small></button>
+            <button class="difficulty" data-difficulty="normal"><strong>Trail hand</strong><small>Full sentences · 25s</small></button>
+            <button class="difficulty" data-difficulty="hard"><strong>Sharpshooter</strong><small>Longer sentences · 22s</small></button>
+          </div>
+          <div class="rule-select"><label for="rangeType">Targets</label><select id="rangeType"><option value="riders">Rook · Mae · Cruz</option><option value="riders2">Holt · Nell · Boone</option><option value="steel">Steel plates</option></select></div>
+          <button class="primary-btn full" id="startPractice">Step onto the range <span>→</span></button><button class="text-btn back-menu">← Main menu</button>
+        </div>
+      </section>
+      <section id="game" class="screen">
+        <div class="game-topline"><div><span class="section-label" id="modeLabel">SOLO PRACTICE</span><h2 id="roundTitle">The range</h2></div><button class="quiet-btn leave-btn" id="leaveGame">Leave</button></div>
+        <div class="scene-frame">
+          <canvas id="gameScene" aria-label="Western duel arena"></canvas>
+          <div class="scene-vignette"></div>
+          <div class="scene-hud"><div id="phaseBadge" class="phase-badge">SELECT TARGET</div><div class="timer" id="timer">—</div></div>
+          <div id="targetButtons" class="target-layer" role="group" aria-label="Choose your mark"></div>
+          <div id="eventFeed" class="event-feed" aria-live="polite"></div>
+          <div class="scene-bottom"><span id="targetStatus" aria-live="polite">Choose a target.</span><span id="weaponLabel">THE DRIFTER</span></div>
+          <div class="big-overlay hidden" id="bigOverlay"><strong id="bigText">3</strong><small id="bigSub">STAND BY</small></div>
+        </div>
+        <div class="game-below">
+          <div class="typing-panel panel">
+            <div class="typing-header"><div><span class="section-label" id="typingLabel">AIMING PHASE</span><h3 id="typingTitle">Pick your mark.</h3></div><div class="live-stats"><span><strong id="liveRisk">0%</strong><small>MISS RISK</small></span><span><strong id="liveWpm">—</strong><small>WPM</small></span><span><strong id="liveAccuracy">—</strong><small>ACCURACY</small></span></div></div>
+            <div id="zones" class="zones hidden" role="group" aria-label="Optional aim preset"></div>
+            <div id="prompt" class="prompt muted">Choose where to aim.</div>
+            <div class="typing-input-wrap"><input id="typingInput" disabled type="text" placeholder="Select a target to begin…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" inputmode="text" aria-label="Type the displayed sentence"></div>
+            <div class="progress-track"><div id="progressBar"></div></div>
+            <p class="typing-hint" id="typingHint">Finish the line to fire.</p>
+          </div>
+          <aside class="panel standings-panel"><div class="section-label" id="standTitle">ROUND STANDINGS</div><div id="standings"></div></aside>
+        </div>
+        <div class="result-sheet hidden" id="resultSheet" role="status"><div class="result-content"><span class="section-label" id="resultEyebrow">ROUND COMPLETE</span><h2 id="resultTitle">Clean hit.</h2><p id="resultDesc"></p><div class="result-metrics" id="resultMetrics"></div><button class="primary-btn" id="nextRound">Shoot again <span>→</span></button><button class="secondary-btn" id="replayBtn">Watch replay</button><button class="text-btn" id="resultHome">Return to menu</button></div></div>
+      </section>
+    </main>
+    <footer><span>CAMELOT STUDIOS</span><span>WORD & IRON · 0.3.0</span></footer>
+  </div>
+  <dialog id="modal"><div class="dialog-head"><div><div id="modalKicker" class="section-label">WORD & IRON</div><h2 id="modalTitle">Gunsmith</h2></div><button class="close-btn" id="closeModal" aria-label="Close">×</button></div><div id="modalBody"></div></dialog>
+  <dialog id="musicPanel" aria-labelledby="musicTitle">
+    <div class="dialog-head"><div><div class="section-label">WORD &amp; IRON</div><h2 id="musicTitle">Jukebox</h2></div><button class="close-btn" id="closeMusic" aria-label="Close jukebox">×</button></div>
+    <div class="music-deck">
+      <label for="track" id="musicStatus">Select a track</label><select id="track" aria-label="Select track"></select>
+      <div class="transport"><button class="secondary-btn" id="prevTrack" aria-label="Previous track">‹</button><button class="primary-btn" id="musicToggle">Play</button><button class="secondary-btn" id="nextTrack" aria-label="Next track">›</button></div>
+      <label for="musicVolume">Music volume <span id="volumeLabel"></span></label><input id="musicVolume" type="range" min="0" max="100" step="1">
+      <p>Tracks play in order and repeat. Music softens during the countdown and typing. Use FX to control the bell and shots separately.</p>
+    </div>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="./rules.js"></script>
+  <script src="./jukebox.js"></script>
+  <script src="./scene.js"></script>
+  <script src="./game.js"></script>
+</body>
+</html>
